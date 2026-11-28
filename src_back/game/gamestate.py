@@ -241,6 +241,8 @@ class Game_state:
                 ghost.respawn_time = 6.0
                 ghost.time_sleep = 8.0
             else:
+                if self.cheats.get("invincible"):
+                    continue
                 self.rest_player()
                 break
 
