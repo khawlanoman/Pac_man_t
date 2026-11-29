@@ -91,7 +91,7 @@ Pac-Man is a recreation of the classic arcade game developed in Python. The play
 | `make package` | Build the standalone game into `dist/` (PyInstaller) |
 
 ### Packaged build
-The packaged game is available on itch.io (private link): **<add your itch.io link here>**
+The packaged game is available on itch.io (private link): **<https://akmedat01.itch.io/pac-man>**
 
 To rebuild it: `make package`, then run `./pacman config.json` from the `dist/` folder.
 The build uses `pacman.spec` at the root of the repository, and `HOW_TO_PLAY.md` is shipped inside the package.
