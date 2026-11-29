@@ -25,29 +25,41 @@ RULES = [
 ]
 
 
-def draw_panel(screen: pygame.Surface, title: str) -> None:
-    """Draw the rounded card with its title and the back hint."""
-    pygame.draw.rect(screen, theme.SURFACE, PANEL,
+def draw_panel(screen: pygame.Surface, title: str) -> pygame.Rect:
+    """Draw the rounded card, centred, with its title and the back hint.
+
+    Args:
+        screen: Surface to draw on.
+        title: Text shown at the top of the card.
+
+    Returns:
+        The card's rectangle, so the content can be placed inside it.
+    """
+    panel = PANEL.copy()
+    panel.center = screen.get_rect().center
+    pygame.draw.rect(screen, theme.SURFACE, panel,
                      border_radius=theme.RADIUS_PANEL)
-    pygame.draw.rect(screen, theme.BORDER, PANEL,
+    pygame.draw.rect(screen, theme.BORDER, panel,
                      width=theme.BORDER_WIDTH,
                      border_radius=theme.RADIUS_PANEL)
 
     text = hud.font(32).render(title, True, theme.PRIMARY)
     shadow = hud.font(32).render(title, True, theme.SHADOW)
-    pos = text.get_rect(center=(PANEL.centerx, PANEL.top + 60))
+    pos = text.get_rect(center=(panel.centerx, panel.top + 60))
     screen.blit(shadow, pos.move(4, 4))
     screen.blit(text, pos)
 
     hint = hud.font(8).render("ESC / ENTER - BACK", True, theme.MUTED)
-    screen.blit(hint, hint.get_rect(center=(PANEL.centerx, PANEL.bottom - 36)))
+    screen.blit(hint, hint.get_rect(center=(panel.centerx,
+                                            panel.bottom - 36)))
+    return panel
 
 
 def draw_help(screen: pygame.Surface) -> None:
     """Draw the controls and the rules of the game."""
-    draw_panel(screen, "HOW TO PLAY")
-    left = PANEL.left + 50
-    y = PANEL.top + 120
+    panel = draw_panel(screen, "HOW TO PLAY")
+    left = panel.left + 50
+    y = panel.top + 120
 
     head = hud.font(12).render("CONTROLS", True, theme.PRIMARY)
     screen.blit(head, (left, y))
@@ -75,16 +87,16 @@ def draw_scores(screen: pygame.Surface, scores: list[dict]) -> None:
         screen: Surface to draw on.
         scores: Entries from highscores.load(), already sorted.
     """
-    draw_panel(screen, "HIGH SCORES")
+    panel = draw_panel(screen, "HIGH SCORES")
 
     if not scores:
         empty = hud.font(12).render("NO SCORES YET", True, theme.MUTED)
-        screen.blit(empty, empty.get_rect(center=PANEL.center))
+        screen.blit(empty, empty.get_rect(center=panel.center))
         return
 
-    left = PANEL.left + 60
-    right = PANEL.right - 60
-    y = PANEL.top + 120
+    left = panel.left + 60
+    right = panel.right - 60
+    y = panel.top + 120
 
     for title, x in (("RANK", left), ("NAME", left + 90)):
         screen.blit(hud.font(9).render(title, True, theme.MUTED), (x, y))
