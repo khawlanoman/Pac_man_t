@@ -12,11 +12,11 @@ class Levels_check(BaseModel):
         """ this method is for handel  the size of width and hieght"""
         if self.width < 9:
             print(f"Error : width= {self.width} < 9; using default 9")
-            self.width = 9
+            self.width = 10
 
         if self.height < 9:
             print(f"Error : height= {self.height} < 9; using default 9")
-            self.height = 9
+            self.height = 10
         return self
 
 
@@ -30,13 +30,22 @@ class Game_config(BaseModel):
     points_per_ghost: int = 100
     seed: int = 42
     level_max_time: float = 90.0
-    levels: list[Levels_check]
+    levels: List[Levels_check]
 
     @model_validator(mode='before')
-    def check_levles_before(cls, data: Dict[str, int | float
-                            | str | List[Levels_check]]) -> Any:
-        """ this method for  check the levels before  take the data  """
+    def check_data_before(cls, data: Dict[str, int | float
+                          | str | List[Levels_check]]) -> Any:
+        """ this method for  check the all data  before  take the data  """
         levels = data.get("levels")
+        lives = data.get("lives")
+        pacgum = data.get("pacgum")
+        points_per_pacgum = data.get("points_per_pacgum")
+        points_per_super_pacgum = data.get("points_per_super_pacgum")
+        points_per_ghost = data.get("points_per_ghost")
+        seed = data.get("seed")
+        level_max_time = data.get("level_max_time")
+        levels = data.get("levels")
+
         if levels is None:
             print("Error: levels are missing")
 
@@ -49,6 +58,50 @@ class Game_config(BaseModel):
             for _ in range(10):
                 levels_def.append(Levels_check(width=15, height=15))
             data["levels"] = levels_def
+
+        if not isinstance(lives, int):
+            print("error: lives should be a int ")
+            data["lives"] = 3
+
+        if not isinstance(pacgum, int):
+            print("error: pacgum should be a int ")
+            data["pacgum"] = 10
+
+        if not isinstance(points_per_pacgum, int):
+            print("error: points_per_pacgum should be a int ")
+            data["points_per_pacgum"] = 10
+
+        if not isinstance(points_per_super_pacgum, int):
+            print("error: points_per_super_pacgum should be a int ")
+            data["points_per_super_pacgum"] = 20
+
+        if not isinstance(points_per_ghost, int):
+            print("error: points_per_ghost should be a int ")
+            data["points_per_ghost"] = 100
+
+        if not isinstance(seed, int):
+            print("error: seed should be a int ")
+            data["seed"] = 42
+        if not isinstance(level_max_time, float):
+            print("error: level_max_time should be a  float ")
+            data["level_max_time"] = 90
+
+        if isinstance(levels, list):
+            for level in levels:
+                if not isinstance(level, dict):
+                    continue
+
+                width = level.get("width")
+                height = level.get("height")
+
+                if not isinstance(width, int):
+                    print(f"Error: width {width} should be an integer")
+                    level["width"] = 10
+
+                if not isinstance(height, int):
+                    print(f"Error: height {height}should be an integer")
+                    level["height"] = 10
+
         return data
 
     @model_validator(mode='after')
