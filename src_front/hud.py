@@ -31,6 +31,8 @@ def draw_cheat_badge(screen: pygame.Surface, label: str,
     """Draw a small red pill with the given label, centred on (x, y)."""
     text = font(8).render(label, True, theme.DANGER)
     pill = text.get_rect(center=(x, y)).inflate(16, 10)
+    pygame.draw.rect(screen, theme.SURFACE, pill,
+                     border_radius=pill.height // 2)
     pygame.draw.rect(screen, theme.DANGER, pill, width=1,
                      border_radius=pill.height // 2)
     screen.blit(text, text.get_rect(center=pill.center))
@@ -97,7 +99,7 @@ def draw_hud(screen: pygame.Surface, data: dict, total_levels: int) -> None:
     draw_lives(screen, data["player"]["lives"], card.left + 170, top + 8)
     level = min(data["level"] + 1, total_levels)
     draw_label(screen, "LEVEL", f"{level}/{total_levels}",
-               card.left + 400, top, align="center")
+               card.centerx, top, align="center")
 
     seconds = max(0, int(data["timer"] + 0.999))
     clock = f"{seconds // 60}:{seconds % 60:02d}"
@@ -109,4 +111,4 @@ def draw_hud(screen: pygame.Surface, data: dict, total_levels: int) -> None:
         active = [name[0].upper() for name, on in data["cheats"].items()
                   if on]
         label = " ".join(["CHEAT"] + active)
-        draw_cheat_badge(screen, label, card.right - 328, card.centery)
+        draw_cheat_badge(screen, label, card.centerx, card.bottom)
