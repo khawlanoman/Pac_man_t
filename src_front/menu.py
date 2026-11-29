@@ -84,7 +84,7 @@ def draw_leaderboard(screen: pygame.Surface, scores: list[dict]) -> None:
         screen: Surface to draw on.
         scores: Entries from highscores.load(), best first.
     """
-    card = pygame.Rect(0, 600, 360, 136)
+    card = pygame.Rect(0, 612, 360, 128)
     card.centerx = screen.get_width() // 2
     pygame.draw.rect(screen, theme.SURFACE, card,
                      border_radius=theme.RADIUS_PANEL)
