@@ -9,7 +9,7 @@ class Levels_check(BaseModel):
 
     @model_validator(mode='after')
     def check_levles(self) -> Self:
-        """ this method is for handel  the size of width and hieght"""
+        """ this method is for handel  the size of width and height"""
         if self.width < 9:
             print(f"Error : width= {self.width} < 9; using default 9")
             self.width = 10
@@ -17,6 +17,14 @@ class Levels_check(BaseModel):
         if self.height < 9:
             print(f"Error : height= {self.height} < 9; using default 9")
             self.height = 10
+
+        if self.width > 40:
+            print(f"Error : width= {self.width} > 40; using default 40")
+            self.width = 40
+
+        if self.height > 40:
+            print(f"Error : height= {self.height} > 40; using default 40")
+            self.height = 40
         return self
 
 
