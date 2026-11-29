@@ -7,8 +7,11 @@ from typing import List, Set, Tuple, Any
 
 def load_maze(width: int, height: int, seed: int) -> Any:
     """this function load the maze from mazegenerator"""
-    grid = MazeGenerator(size=(width, height), perfect=False, seed=seed)
-    return grid.maze
+    try:
+        grid = MazeGenerator(size=(width, height), perfect=False, seed=seed)
+        return grid.maze
+    except ValueError as e:
+        print(f"error: mazegenerator {e}")
 
 
 def has_wall(maze: List[List[int]], x: int, y: int,
