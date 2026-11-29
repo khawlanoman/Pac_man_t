@@ -19,7 +19,7 @@ from src_front import sound
 from src_back.game.player import PlayerState
 from src_front.paths import asset
 
-WIDTH = 900
+WIDTH = 720
 HEIGHT = 800
 FPS = 60
 PLAYER_SPEED = 5.0
