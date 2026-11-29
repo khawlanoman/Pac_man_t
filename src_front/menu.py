@@ -67,12 +67,14 @@ def draw_tagline(screen: pygame.Surface) -> None:
 
 
 def draw_parade(screen: pygame.Surface) -> None:
-    """draw the four ghosts followed by pacman"""
-    x = 213
+    """Draw the four ghosts followed by Pac-Man, centred on the screen."""
+    size, gap, extra = 40, 14, 24
+    total = 5 * size + 4 * gap + extra
+    x = screen.get_width() // 2 - total // 2
     for name in ("ghost_blinky", "ghost_pinky", "ghost_inky", "ghost_clyde"):
-        screen.blit(sprites.load(name, 40), (x, 224))
-        x += 54
-    screen.blit(sprites.load("pacman_2", 40), (x + 24, 224))
+        screen.blit(sprites.load(name, size), (x, 224))
+        x += size + gap
+    screen.blit(sprites.load("pacman_2", size), (x + extra, 224))
 
 
 def draw_leaderboard(screen: pygame.Surface, scores: list[dict]) -> None:
