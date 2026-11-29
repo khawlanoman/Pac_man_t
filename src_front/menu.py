@@ -118,6 +118,7 @@ def pause_items(music_on: bool, effects_on: bool) -> list[tuple[str, str]]:
     """Build the pause menu, showing the current sound settings."""
     return [
         ("RESUME", "resume"),
+        ("INSTRUCTIONS", "help"),
         (f"MUSIC: {'ON' if music_on else 'OFF'}", "music"),
         (f"SOUND: {'ON' if effects_on else 'OFF'}", "effects"),
         ("MAIN MENU", "menu"),

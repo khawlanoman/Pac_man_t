@@ -153,6 +153,7 @@ def run(config_path: str) -> None:
     end_screen = endscreen.EndScreen()
     scores = highscores.load(config.highscore_filename)
     current = MENU
+    help_back = MENU
 
     while running:
         dt = clock.tick(FPS) / 1000.0
@@ -181,6 +182,7 @@ def run(config_path: str) -> None:
                     state.initialize_level()
                     current = PLAYING
                 elif action == "help":
+                    help_back = MENU
                     current = HELP
                 elif action in ("music", "effects"):
                     toggle_sound(action, main_menu, pause_menu)
@@ -224,6 +226,9 @@ def run(config_path: str) -> None:
                         sound.play("select")
                     if action == "resume":
                         current = PLAYING
+                    elif action == "help":
+                        help_back = PAUSED
+                        current = HELP
                     elif action in ("music", "effects"):
                         toggle_sound(action, main_menu, pause_menu)
                     elif action == "menu":
@@ -232,12 +237,13 @@ def run(config_path: str) -> None:
                         running = False
 
             elif current in (HELP, SCORES):
+                back = help_back if current == HELP else MENU
                 if (event.type == pygame.KEYDOWN
                         and event.key in (pygame.K_ESCAPE, pygame.K_RETURN)):
-                    current = MENU
+                    current = back
                 elif (event.type == pygame.MOUSEBUTTONDOWN
                       and event.button == 1):
-                    current = MENU
+                    current = back
 
             elif current == END:
                 if end_screen.handle_event(event):
@@ -296,7 +302,7 @@ def run(config_path: str) -> None:
             menu.draw_leaderboard(ui, scores)
             menu.draw_hint(ui)
             screen.blit(ui, ui_offset(screen))
-        elif current == HELP:
+        elif current == HELP and help_back == MENU:
             screens.draw_help(ui)
             screen.blit(ui, ui_offset(screen))
         elif current == SCORES:
@@ -332,6 +338,13 @@ def run(config_path: str) -> None:
                                           len(config.levels)),
                                       len(config.levels))
                 pause_menu.draw(screen)
+            elif current == HELP:
+
+                menu.dim(screen)
+
+                screens.draw_help(ui)
+
+                screen.blit(ui, ui_offset(screen))
             elif current == END:
                 menu.dim(screen)
                 end_screen.draw(screen)
